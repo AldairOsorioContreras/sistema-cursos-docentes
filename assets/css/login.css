@@ -1,0 +1,208 @@
+/* ============================================
+   ESTILOS PARA EL LOGIN - Sistema de Capacitación Docente
+   ============================================ */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("../img/portada-tecnologico.png");
+    background-size: cover;
+    color: #000;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+    background-color: #004080;
+    padding: 10px;
+    text-align: center;
+    color: #FFD700;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.header-logo {
+    position: absolute;
+    left: 20px;
+    height: 100px;
+}
+
+/* ============================================
+   CONTAINER Y LOGO
+   ============================================ */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 150px);
+    position: relative;
+}
+
+.logo {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(0%);
+    max-width: 200px;
+}
+
+/* ============================================
+   LOGIN BOX
+   ============================================ */
+
+.login-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 8px;
+    width: 300px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    cursor: pointer;
+    background-color: #ccc;
+    border: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.tab.active {
+    background-color: #00703C;
+    color: white;
+}
+
+/* ============================================
+   FORM
+   ============================================ */
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #888;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+    color: #333;
+}
+
+button[type="submit"] {
+    background-color: #004080;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #003060;
+}
+
+/* ============================================
+   VALIDACIONES - MENSAJES DE ERROR
+   ============================================ */
+
+.error-message {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+    font-weight: bold;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* Estados de inputs */
+input.error,
+select.error {
+    border-color: #e74c3c !important;
+    background-color: #ffe6e6;
+}
+
+input.success,
+select.success {
+    border-color: #27ae60 !important;
+    background-color: #e8f8f5;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background-color: rgb(249, 249, 249);
+    padding: 10px;
+    text-align: center;
+}
+
+.sep-logo {
+    height: 70px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .login-box {
+        width: 90%;
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+    }
+    
+    .header-logo {
+        height: 60px;
+    }
+    
+    .logo {
+        max-width: 150px;
+    }
+}

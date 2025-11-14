@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cursos - Sistema de Capacitación Docente</title>
+  <link rel="stylesheet" href="assets/css/miscursos-maestros.css">
+</head>
+<body>
+
+  <header class="header">
+    <img src="assets/img/logo-del-itver-sin-fondoo.png" alt="Logo ITVER" class="header-logo">
+    <h1>SISTEMA DE CAPACITACIÓN DOCENTE</h1>
+
+    <div class="user-menu-container">
+      <div class="user-button" id="userButton">
+        <img src="assets/img/user-icon.png" alt="Usuario">
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <button id="perfilBtn">Perfil</button>
+        <button id="cerrarSesionBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-buttons">
+    <button onclick="window.location.href='cursos-maestros.html'">CURSOS</button>
+    <button onclick="window.location.href='index-maestros.html'">INICIO</button>
+  </nav>
+
+  <main>
+    <h2 class="titulo-cursos">MIS CURSOS</h2>
+
+    <div class="botones-filtro">
+      <button class="filtro-btn active" data-filtro="todos">TODOS</button>
+      <button class="filtro-btn" data-filtro="proceso">EN PROCESO</button>
+      <button class="filtro-btn" data-filtro="finalizados">FINALIZADOS</button>
+    </div>
+
+    <div class="tabla-cursos">
+      <table>
+        <thead>
+          <tr>
+            <th>Periodo</th>
+            <th>Nombre del Curso</th>
+            <th>Instructor</th>
+            <th>Estatus</th>
+            <th>Asistencia</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaCursosBody">
+          <!-- Los cursos se cargarán aquí dinámicamente -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No tienes cursos registrados</h3>
+      <p>Ve a la sección "Cursos" para inscribirte en cursos disponibles</p>
+      <button class="btn-primary" onclick="window.location.href='cursos-maestros.html'">
+        Ver Cursos Disponibles
+      </button>
+    </div>
+  </main>
+
+  <!-- Modal de Encuesta -->
+  <div id="modalEncuesta" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Encuesta de Satisfacción</h2>
+        <button class="close-modal" id="closeModalEncuesta">&times;</button>
+      </div>
+      <div id="modalEncuestaBody">
+        <!-- Contenido de la encuesta -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/miscursos-js.js"></script>
+
+</body>
+</html>

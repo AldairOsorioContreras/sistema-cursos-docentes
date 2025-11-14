@@ -1,0 +1,296 @@
+/* ============================================
+   ESTILOS MAESTROS - Sistema de Capacitación Docente
+   ============================================ */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+              url('../img/logo-itver-2.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #000000;
+  min-height: 100vh;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+  background-color: #004080;
+  color: #FFD700;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-logo {
+  height: 50px;
+  position: absolute;
+  left: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* ============================================
+   MENÚ DE USUARIO
+   ============================================ */
+
+.user-menu-container {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+}
+
+.user-button {
+  border: 3px solid #ccc;
+  border-radius: 50%;
+  padding: 5px;
+  background: white;
+  cursor: pointer;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.user-button:hover {
+  transform: scale(1.05);
+}
+
+.user-button img {
+  width: 40px;
+  height: 40px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.dropdown-menu.active {
+  display: block;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 12px 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dropdown-menu button:hover {
+  background-color: #f0f0f0;
+}
+
+.dropdown-menu button + button {
+  border-top: 1px solid #ddd;
+}
+
+/* ============================================
+   NAVEGACIÓN
+   ============================================ */
+
+.nav-buttons {
+  margin: 20px auto;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.nav-buttons button {
+  background-color: #00703C;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.nav-buttons button:hover {
+  background-color: #004d29;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   CONTENIDO PRINCIPAL
+   ============================================ */
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.welcome-text {
+  text-align: center;
+  font-size: 48px;
+  font-weight: bold;
+  margin: 40px 0;
+  color: #004080;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ============================================
+   SECCIÓN DE ANUNCIOS
+   ============================================ */
+
+.anuncios-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 30px;
+  margin: 40px auto;
+  max-width: 900px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.anuncios-titulo {
+  color: #004080;
+  font-size: 28px;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #FFD700;
+}
+
+#anunciosContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.anuncio-card {
+  background: white;
+  border-left: 5px solid #00703C;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.anuncio-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.anuncio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.anuncio-titulo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #004080;
+  margin: 0;
+}
+
+.anuncio-fecha {
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+}
+
+.anuncio-contenido {
+  color: #333;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.anuncio-badge {
+  display: inline-block;
+  background: #FFD700;
+  color: #004080;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.empty-anuncios {
+  display: none;
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+.empty-anuncios.show {
+  display: block;
+}
+
+.empty-anuncios p {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .header-logo {
+    height: 40px;
+    left: 10px;
+  }
+
+  .welcome-text {
+    font-size: 32px;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-buttons button {
+    width: 100%;
+  }
+
+  .anuncios-titulo {
+    font-size: 22px;
+  }
+
+  .anuncio-titulo {
+    font-size: 18px;
+  }
+}

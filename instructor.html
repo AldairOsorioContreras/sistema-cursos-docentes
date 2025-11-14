@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor - Sistema de Capacitación Docente</title>
+  <link rel="stylesheet" href="assets/css/instructor.css">
+</head>
+<body>
+
+  <header class="header">
+    <img src="assets/img/logo-del-itver-sin-fondoo.png" alt="Logo ITVER" class="header-logo">
+    <h1>SISTEMA DE CAPACITACIÓN DOCENTE</h1>
+
+    <div class="user-menu-container">
+      <div class="user-button" id="userButton">
+        <img src="assets/img/user-icon.png" alt="Usuario">
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <button id="perfilBtn">Perfil</button>
+        <button id="cerrarSesionBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="titulo-principal">MIS CURSOS ASIGNADOS</h2>
+    <p class="subtitulo">Como instructor, aquí encontrarás los cursos que te han sido asignados</p>
+
+    <div id="alertContainer"></div>
+
+    <div id="cursosContainer">
+      <!-- Los cursos se cargarán aquí dinámicamente -->
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No tienes cursos asignados</h3>
+      <p>Por el momento no tienes cursos asignados como instructor</p>
+    </div>
+  </main>
+
+  <script src="js/instructor.js"></script>
+
+</body>
+</html>

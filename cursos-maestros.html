@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos Disponibles - Sistema de Capacitación Docente</title>
+  <link rel="stylesheet" href="assets/css/cursos-maestros.css">
+</head>
+<body>
+
+  <header class="header">
+    <img src="assets/img/logo-del-itver-sin-fondoo.png" alt="Logo ITVER" class="header-logo">
+    <h1>SISTEMA DE CAPACITACIÓN DOCENTE</h1>
+
+    <div class="user-menu-container">
+      <div class="user-button" id="userButton">
+        <img src="assets/img/user-icon.png" alt="Usuario">
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <button id="perfilBtn">Perfil</button>
+        <button id="cerrarSesionBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-buttons">
+    <button onclick="window.location.href='index-maestros.html'">INICIO</button>
+    <button onclick="window.location.href='miscursos-maestros.html'">MIS CURSOS</button>
+  </nav>
+
+  <main>
+    <h2 class="titulo-cursos">CURSOS DISPONIBLES</h2>
+
+    <div class="botones-semana">
+      <button class="semana-btn active" data-semana="1">Primera Semana</button>
+      <button class="semana-btn" data-semana="2">Segunda Semana</button>
+    </div>
+
+    <div id="alertContainer"></div>
+
+    <div id="cursosContainer">
+      <!-- Los cursos se cargarán aquí dinámicamente -->
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No hay cursos disponibles</h3>
+      <p>Por el momento no hay cursos disponibles para esta semana</p>
+    </div>
+  </main>
+
+  <!-- Modal de Detalles -->
+  <div id="modalDetalle" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Detalles del Curso</h2>
+        <button class="close-modal" id="closeModal">&times;</button>
+      </div>
+      <div id="modalBody">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cursos-maestros.js"></script>
+
+</body>
+</html>

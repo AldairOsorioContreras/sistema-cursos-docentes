@@ -1,0 +1,583 @@
+/* ============================================
+   MIS CURSOS MAESTROS - Sistema de Capacitación Docente
+   ============================================ */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+              url('../img/logo-itver-2.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #000000;
+  min-height: 100vh;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+  background-color: #004080;
+  color: #FFD700;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-logo {
+  height: 50px;
+  position: absolute;
+  left: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* ============================================
+   MENÚ DE USUARIO
+   ============================================ */
+
+.user-menu-container {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+}
+
+.user-button {
+  border: 3px solid #ccc;
+  border-radius: 50%;
+  padding: 5px;
+  background: white;
+  cursor: pointer;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.user-button:hover {
+  transform: scale(1.05);
+}
+
+.user-button img {
+  width: 40px;
+  height: 40px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.dropdown-menu.active {
+  display: block;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 12px 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dropdown-menu button:hover {
+  background-color: #f0f0f0;
+}
+
+.dropdown-menu button + button {
+  border-top: 1px solid #ddd;
+}
+
+/* ============================================
+   NAVEGACIÓN
+   ============================================ */
+
+.nav-buttons {
+  margin: 20px auto;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.nav-buttons button {
+  background-color: #00703C;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.nav-buttons button:hover {
+  background-color: #004d29;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   CONTENIDO PRINCIPAL
+   ============================================ */
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.titulo-cursos {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 30px 40px;
+  text-align: left;
+  color: #004080;
+}
+
+/* ============================================
+   BOTONES DE FILTRO
+   ============================================ */
+
+.botones-filtro {
+  margin: 20px 40px;
+  display: flex;
+  gap: 10px;
+}
+
+.filtro-btn {
+  background-color: #00703C;
+  color: white;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.filtro-btn:hover {
+  background-color: #004d29;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.filtro-btn.active {
+  background-color: #004080;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* ============================================
+   TABLA DE CURSOS
+   ============================================ */
+
+.tabla-cursos {
+  margin: 30px 40px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow-x: auto;
+}
+
+.tabla-cursos table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-cursos th {
+  background-color: #004080;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: bold;
+  border-bottom: 2px solid #FFD700;
+}
+
+.tabla-cursos td {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+}
+
+.tabla-cursos tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* ============================================
+   BADGES Y ESTADOS
+   ============================================ */
+
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.badge.proceso {
+  background-color: #FFF3CD;
+  color: #856404;
+}
+
+.badge.finalizado {
+  background-color: #D4EDDA;
+  color: #155724;
+}
+
+.badge.aprobado {
+  background-color: #D4EDDA;
+  color: #155724;
+}
+
+.badge.reprobado {
+  background-color: #F8D7DA;
+  color: #721C24;
+}
+
+.asistencia-porcentaje {
+  font-weight: bold;
+}
+
+.asistencia-porcentaje.alta {
+  color: #28a745;
+}
+
+.asistencia-porcentaje.media {
+  color: #ffc107;
+}
+
+.asistencia-porcentaje.baja {
+  color: #dc3545;
+}
+
+/* ============================================
+   BOTONES DE ACCIONES
+   ============================================ */
+
+.btn-encuesta {
+  background-color: #2196F3;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 13px;
+}
+
+.btn-encuesta:hover {
+  background-color: #0b7dda;
+}
+
+.btn-encuesta:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-ver-lista {
+  background-color: #6c757d;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.btn-ver-lista:hover {
+  background-color: #5a6268;
+}
+
+.btn-primary {
+  background-color: #004080;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #003060;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   ESTADO VACÍO
+   ============================================ */
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+  color: #999;
+}
+
+.empty-state.show {
+  display: block;
+}
+
+.empty-state h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #666;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* ============================================
+   MODAL DE ENCUESTA
+   ============================================ */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  animation: fadeIn 0.3s;
+}
+
+.modal.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #004080;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #004080;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.close-modal:hover {
+  color: #000;
+}
+
+/* Estilos de la encuesta */
+.encuesta-info {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.encuesta-info p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.pregunta-container {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid #004080;
+}
+
+.pregunta-titulo {
+  font-weight: bold;
+  color: #004080;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.opciones-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcion-radio {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.opcion-radio:hover {
+  border-color: #004080;
+  background-color: #f0f8ff;
+}
+
+.opcion-radio input[type="radio"] {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.opcion-radio label {
+  cursor: pointer;
+  flex: 1;
+}
+
+.textarea-respuesta {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.textarea-respuesta:focus {
+  outline: none;
+  border-color: #004080;
+}
+
+.btn-enviar-encuesta {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.btn-enviar-encuesta:hover {
+  background-color: #218838;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .header-logo {
+    height: 40px;
+    left: 10px;
+  }
+
+  .titulo-cursos {
+    font-size: 32px;
+    margin: 20px;
+  }
+
+  .botones-filtro {
+    margin: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tabla-cursos {
+    margin: 20px;
+    padding: 10px;
+  }
+
+  .tabla-cursos table {
+    font-size: 12px;
+  }
+
+  .tabla-cursos th,
+  .tabla-cursos td {
+    padding: 8px;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+  }
+
+  .nav-buttons button {
+    width: 100%;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+}

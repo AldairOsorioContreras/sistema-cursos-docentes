@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Capacitación Docente</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Sistema de Capacitación Docente</h1>
+        <img src="assets/img/logo-del-itver-sin-fondoo.png" class="header-logo" alt="Logo ITVER">
+    </div>
+
+    <div class="container">
+        <img src="assets/img/portada-tecnologico.png" alt="Logo" class="logo">
+
+        <div class="login-box">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('maestros')">Maestros</button>
+                <button class="tab" onclick="switchTab('admin')">Administrativos</button>
+            </div>
+
+            <h2 id="access-title">Acceso Maestros</h2>
+
+            <form id="loginForm" novalidate>
+                <div class="input-container">
+                    <input type="text" id="rfcInput" placeholder="RFC" maxlength="13" required>
+                    <div class="error-message" id="rfcError"></div>
+                </div>
+
+                <div class="input-container">
+                    <input type="password" id="passwordInput" placeholder="Contraseña" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div id="tipoAdminContainer" style="display: none;">
+                    <div class="input-container">
+                        <label for="tipoAdmin">Tipo de Administrativo:</label>
+                        <select id="tipoAdmin">
+                            <option value="">Selecciona tipo</option>
+                            <option value="desarrollo">Desarrollo Académico</option>
+                            <option value="academia">Academia</option>
+                            <option value="instructor">Instructor</option>
+                        </select>
+                        <div class="error-message" id="tipoAdminError"></div>
+                    </div>
+                </div>
+
+                <button type="submit">Ingresar</button>
+            </form>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <img src="assets/img/imagen-logo-sev-veracruz.png" alt="SEP" class="sep-logo">
+    </div>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>
